@@ -1,0 +1,140 @@
+{
+  "appName": "MAX Warmup Collector",
+  "score": 60,
+  "maxScore": 100,
+  "classification": "blocked",
+  "counts": {
+    "blocker": 3,
+    "warning": 6,
+    "pass": 19
+  },
+  "categoryScores": {
+    "policy": {
+      "score": 18,
+      "max": 35,
+      "penalty": 17
+    },
+    "permissions": {
+      "score": 20,
+      "max": 20,
+      "penalty": 0
+    },
+    "metadata": {
+      "score": 5,
+      "max": 15,
+      "penalty": 10
+    },
+    "build": {
+      "score": 15,
+      "max": 15,
+      "penalty": 0
+    },
+    "commercialization": {
+      "score": 2,
+      "max": 15,
+      "penalty": 13
+    }
+  },
+  "findings": [
+    {
+      "id": "privacy-policy-required",
+      "category": "policy",
+      "severity": "blocker",
+      "points": 9,
+      "message": "개인정보를 수집하는 앱은 개인정보처리방침 URL이 필요합니다.",
+      "fix": "스토어 등록 정보와 앱 내부에 https 개인정보처리방침 링크를 추가하세요."
+    },
+    {
+      "id": "health-data-privacy-required",
+      "category": "policy",
+      "severity": "blocker",
+      "points": 8,
+      "message": "심박/체온 등 민감 건강 데이터를 다루는 앱은 강화된 개인정보 고지가 필요합니다.",
+      "fix": "건강 데이터 수집 목적, 보관 기간, 공유 여부, 삭제 경로를 개인정보처리방침에 명시하세요."
+    },
+    {
+      "id": "screenshots-required",
+      "category": "metadata",
+      "severity": "blocker",
+      "points": 4,
+      "message": "스크린샷 수가 제출 기준에 부족합니다.",
+      "fix": "주요 화면 3장 이상을 준비하고 실제 앱 화면과 일치시키세요."
+    },
+    {
+      "id": "support-url-required",
+      "category": "metadata",
+      "severity": "warning",
+      "points": 3,
+      "message": "고객지원 URL이 없습니다.",
+      "fix": "문의/도움말/지원 정책을 담은 공개 URL을 추가하세요."
+    },
+    {
+      "id": "content-rating-required",
+      "category": "metadata",
+      "severity": "warning",
+      "points": 3,
+      "message": "콘텐츠 등급 정보가 없습니다.",
+      "fix": "앱 콘텐츠와 타겟 연령에 맞는 등급 설문을 준비하세요."
+    },
+    {
+      "id": "terms-url-required",
+      "category": "commercialization",
+      "severity": "warning",
+      "points": 3,
+      "message": "서비스 약관 URL이 없습니다.",
+      "fix": "결제, 계정, 콘텐츠, 제한사항을 담은 약관을 추가하세요."
+    },
+    {
+      "id": "support-email-required",
+      "category": "commercialization",
+      "severity": "warning",
+      "points": 3,
+      "message": "고객지원 이메일이 없습니다.",
+      "fix": "심사자와 사용자가 연락할 수 있는 지원 이메일을 제공하세요."
+    },
+    {
+      "id": "crash-reporting-required",
+      "category": "commercialization",
+      "severity": "warning",
+      "points": 4,
+      "message": "크래시 리포팅 준비가 표시되지 않았습니다.",
+      "fix": "Sentry, Firebase Crashlytics 등 운영 장애 감지 수단을 연결하세요."
+    },
+    {
+      "id": "analytics-disclosure-required",
+      "category": "commercialization",
+      "severity": "warning",
+      "points": 3,
+      "message": "분석 도구 사용/미사용 및 데이터 고지가 불명확합니다.",
+      "fix": "분석 SDK 사용 여부와 수집 데이터를 개인정보처리방침에 반영하세요."
+    }
+  ],
+  "nextActions": [
+    {
+      "id": "privacy-policy-required",
+      "severity": "blocker",
+      "fix": "스토어 등록 정보와 앱 내부에 https 개인정보처리방침 링크를 추가하세요."
+    },
+    {
+      "id": "health-data-privacy-required",
+      "severity": "blocker",
+      "fix": "건강 데이터 수집 목적, 보관 기간, 공유 여부, 삭제 경로를 개인정보처리방침에 명시하세요."
+    },
+    {
+      "id": "screenshots-required",
+      "severity": "blocker",
+      "fix": "주요 화면 3장 이상을 준비하고 실제 앱 화면과 일치시키세요."
+    },
+    {
+      "id": "crash-reporting-required",
+      "severity": "warning",
+      "fix": "Sentry, Firebase Crashlytics 등 운영 장애 감지 수단을 연결하세요."
+    },
+    {
+      "id": "support-url-required",
+      "severity": "warning",
+      "fix": "문의/도움말/지원 정책을 담은 공개 URL을 추가하세요."
+    }
+  ],
+  "summary": "60점: 반려 위험이 높습니다. 출시 전 검증 루프를 더 돌려야 합니다."
+}

@@ -11,6 +11,7 @@ npm install
 npm test
 node ./bin/storecheck.js audit examples/risky-social-app.json --format markdown
 node ./bin/storecheck.js audit examples/ready-productivity-app.json --format json --out report.json
+node ./bin/storecheck.js audit ./my-android-app --format html --out report.html
 ```
 
 CLI exit code:
@@ -97,14 +98,17 @@ This repository is the first commercial-grade core:
 - ✅ Apple/Google policy-oriented findings
 - ✅ CLI
 - ✅ Markdown/JSON reports
+- ✅ standalone HTML report
+- ✅ Android project scanner (`AndroidManifest.xml`, Gradle, README)
+- ✅ health-data and Bluetooth permission readiness checks
 - ✅ before/after comparison API
 - ✅ Node test suite
 - ✅ GitHub Actions CI
 
 Next loop:
 
-- project file scanner: `app.json`, `package.json`, `AndroidManifest.xml`, `Info.plist`
-- HTML report
+- project file scanner: `app.json`, `package.json`, `Info.plist`
+- richer Android scanner for Play Console Data Safety export
 - GitHub Action wrapper
 - AI-assisted review notes generator
 

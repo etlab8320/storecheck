@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoreCheck Report — MAX Warmup Collector</title>
+  <style>
+    :root { color-scheme: dark; --bg:#090b10; --card:#121722; --line:#263044; --text:#ecf2ff; --muted:#94a3b8; --good:#38d996; --warn:#f7c948; --bad:#ff5d73; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: radial-gradient(circle at top left, #1d2b53, var(--bg) 42%); color:var(--text); }
+    main { max-width: 1080px; margin: 0 auto; padding: 40px 20px; }
+    .hero, .card { background: rgba(18,23,34,.92); border:1px solid var(--line); border-radius:24px; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+    .hero { padding: 32px; display:grid; gap: 18px; grid-template-columns: 1fr auto; align-items:center; }
+    h1 { margin:0; font-size: clamp(28px, 4vw, 48px); }
+    .score { width: 180px; height: 180px; border-radius: 999px; display:grid; place-items:center; background: conic-gradient(var(--good) 60%, #30384a 0); }
+    .score-inner { width: 138px; height: 138px; border-radius:999px; background: var(--card); display:grid; place-items:center; text-align:center; }
+    .score strong { font-size: 40px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin-top:16px; }
+    .card { padding:22px; }
+    .muted { color:var(--muted); }
+    .badge { display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+    .blocker { color: var(--bad); } .warning { color: var(--warn); }
+    table { width:100%; border-collapse:collapse; } td, th { padding:10px; border-bottom:1px solid var(--line); text-align:left; }
+    li { margin: 10px 0; } .empty { color: var(--muted); }
+    @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .score { width:140px; height:140px; } .score-inner { width:108px; height:108px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge">blocked</span>
+        <h1>MAX Warmup Collector</h1>
+        <p class="muted">60점: 반려 위험이 높습니다. 출시 전 검증 루프를 더 돌려야 합니다.</p>
+      </div>
+      <div class="score" aria-label="StoreCheck Score 60 out of 100"><div class="score-inner"><div><strong>60</strong><br><span class="muted">/ 100</span></div></div></div>
+    </section>
+    <section class="grid">
+      <div class="card"><h2>Counts</h2><p><span class="blocker">BLOCKER 3</span><br><span class="warning">WARNING 6</span><br>PASS 19</p></div>
+      <div class="card"><h2>Next Actions</h2><ol><li><strong>privacy-policy-required</strong>: 스토어 등록 정보와 앱 내부에 https 개인정보처리방침 링크를 추가하세요.</li><li><strong>health-data-privacy-required</strong>: 건강 데이터 수집 목적, 보관 기간, 공유 여부, 삭제 경로를 개인정보처리방침에 명시하세요.</li><li><strong>screenshots-required</strong>: 주요 화면 3장 이상을 준비하고 실제 앱 화면과 일치시키세요.</li><li><strong>crash-reporting-required</strong>: Sentry, Firebase Crashlytics 등 운영 장애 감지 수단을 연결하세요.</li><li><strong>support-url-required</strong>: 문의/도움말/지원 정책을 담은 공개 URL을 추가하세요.</li></ol></div>
+    </section>
+    <section class="card" style="margin-top:16px"><h2>Category Scores</h2><table><thead><tr><th>Category</th><th>Score</th><th>Penalty</th></tr></thead><tbody><tr><td>policy</td><td>18 / 35</td><td>17</td></tr><tr><td>permissions</td><td>20 / 20</td><td>0</td></tr><tr><td>metadata</td><td>5 / 15</td><td>10</td></tr><tr><td>build</td><td>15 / 15</td><td>0</td></tr><tr><td>commercialization</td><td>2 / 15</td><td>13</td></tr></tbody></table></section>
+    <section class="card" style="margin-top:16px"><h2>Findings</h2><ul><li><strong class="blocker">[BLOCKER] privacy-policy-required</strong><br>개인정보를 수집하는 앱은 개인정보처리방침 URL이 필요합니다.<br><span class="muted">Fix: 스토어 등록 정보와 앱 내부에 https 개인정보처리방침 링크를 추가하세요.</span></li><li><strong class="blocker">[BLOCKER] health-data-privacy-required</strong><br>심박/체온 등 민감 건강 데이터를 다루는 앱은 강화된 개인정보 고지가 필요합니다.<br><span class="muted">Fix: 건강 데이터 수집 목적, 보관 기간, 공유 여부, 삭제 경로를 개인정보처리방침에 명시하세요.</span></li><li><strong class="blocker">[BLOCKER] screenshots-required</strong><br>스크린샷 수가 제출 기준에 부족합니다.<br><span class="muted">Fix: 주요 화면 3장 이상을 준비하고 실제 앱 화면과 일치시키세요.</span></li><li><strong class="warning">[WARNING] support-url-required</strong><br>고객지원 URL이 없습니다.<br><span class="muted">Fix: 문의/도움말/지원 정책을 담은 공개 URL을 추가하세요.</span></li><li><strong class="warning">[WARNING] content-rating-required</strong><br>콘텐츠 등급 정보가 없습니다.<br><span class="muted">Fix: 앱 콘텐츠와 타겟 연령에 맞는 등급 설문을 준비하세요.</span></li><li><strong class="warning">[WARNING] terms-url-required</strong><br>서비스 약관 URL이 없습니다.<br><span class="muted">Fix: 결제, 계정, 콘텐츠, 제한사항을 담은 약관을 추가하세요.</span></li><li><strong class="warning">[WARNING] support-email-required</strong><br>고객지원 이메일이 없습니다.<br><span class="muted">Fix: 심사자와 사용자가 연락할 수 있는 지원 이메일을 제공하세요.</span></li><li><strong class="warning">[WARNING] crash-reporting-required</strong><br>크래시 리포팅 준비가 표시되지 않았습니다.<br><span class="muted">Fix: Sentry, Firebase Crashlytics 등 운영 장애 감지 수단을 연결하세요.</span></li><li><strong class="warning">[WARNING] analytics-disclosure-required</strong><br>분석 도구 사용/미사용 및 데이터 고지가 불명확합니다.<br><span class="muted">Fix: 분석 SDK 사용 여부와 수집 데이터를 개인정보처리방침에 반영하세요.</span></li></ul></section>
+  </main>
+</body>
+</html>

@@ -1,6 +1,10 @@
 import { CATEGORY_WEIGHTS, loadDefaultRules } from './rules.js';
+import { renderHtmlReport } from './reporters.js';
+import { scanProject } from './scanner.js';
 
 export { CATEGORY_WEIGHTS, loadDefaultRules } from './rules.js';
+export { renderHtmlReport } from './reporters.js';
+export { scanProject } from './scanner.js';
 
 export function auditProfile(profile, options = {}) {
   const rules = options.rules ?? loadDefaultRules();

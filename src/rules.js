@@ -21,10 +21,12 @@ export function loadDefaultRules() {
     rule('ads-disclosure-required', 'policy', 'warning', 3, '광고가 있으면 광고 포함 여부와 데이터 사용을 설명해야 합니다.', '광고 SDK, 맞춤형 광고, 추적 여부를 개인정보 섹션에 명시하세요.', (p) => p.hasAds && !p.adDisclosure),
     rule('children-targeting-review', 'policy', 'warning', 2, '아동/청소년 대상 앱은 연령, 광고, 데이터 정책 검토가 필요합니다.', '타겟 연령과 콘텐츠 등급, 광고 제한, 보호자 동의 필요성을 확인하세요.', (p) => Number(p.targetAge) > 0 && Number(p.targetAge) < 14),
     rule('overclaiming-description', 'policy', 'warning', 2, '앱 설명에 보장/최고/과장 표현이 포함되어 있습니다.', '효과를 보장하는 문구를 줄이고 검증 가능한 기능 중심으로 바꾸세요.', (p) => /guaranteed|best app ever|100%|무조건|보장|최고/i.test(`${p.metadata?.shortDescription ?? ''} ${p.metadata?.longDescription ?? ''}`)),
+    rule('health-data-privacy-required', 'policy', 'blocker', 8, '심박/체온 등 민감 건강 데이터를 다루는 앱은 강화된 개인정보 고지가 필요합니다.', '건강 데이터 수집 목적, 보관 기간, 공유 여부, 삭제 경로를 개인정보처리방침에 명시하세요.', (p) => p.collectsSensitiveHealthData && !hasUrl(p.privacyPolicyUrl)),
 
     rule('camera-purpose-required', 'permissions', 'blocker', 5, '카메라 권한 사용 목적이 부족합니다.', '카메라가 필요한 사용자 행동과 기능을 한 문장으로 설명하세요.', (p) => permissionUsed(p, 'camera') && !permissionPurpose(p, 'camera')),
     rule('microphone-purpose-required', 'permissions', 'blocker', 4, '마이크 권한 사용 목적이 부족합니다.', '녹음/통화/음성인식 등 실제 기능 목적을 설명하세요.', (p) => permissionUsed(p, 'microphone') && !permissionPurpose(p, 'microphone')),
     rule('location-purpose-required', 'permissions', 'blocker', 5, '위치 권한 사용 목적이 부족합니다.', '위치 권한이 필요한 기능과 사용 시점을 명확히 쓰세요.', (p) => permissionUsed(p, 'location') && !permissionPurpose(p, 'location')),
+    rule('bluetooth-purpose-required', 'permissions', 'blocker', 4, '블루투스 권한 사용 목적이 부족합니다.', 'BLE 센서 연결, 주변기기 탐색 등 사용자가 이해할 수 있는 목적을 명시하세요.', (p) => permissionUsed(p, 'bluetooth') && !permissionPurpose(p, 'bluetooth')),
     rule('camera-ios-purpose-string', 'permissions', 'warning', 2, 'iOS 카메라 권한 문구가 누락되어 있을 수 있습니다.', 'Info.plist NSCameraUsageDescription에 사용자 친화적인 설명을 넣으세요.', (p) => includesPlatform(p, 'apple') && permissionUsed(p, 'camera') && !plistPurpose(p, 'camera')),
     rule('microphone-ios-purpose-string', 'permissions', 'warning', 2, 'iOS 마이크 권한 문구가 누락되어 있을 수 있습니다.', 'Info.plist NSMicrophoneUsageDescription을 추가하세요.', (p) => includesPlatform(p, 'apple') && permissionUsed(p, 'microphone') && !plistPurpose(p, 'microphone')),
     rule('location-ios-purpose-string', 'permissions', 'warning', 2, 'iOS 위치 권한 문구가 누락되어 있을 수 있습니다.', 'Info.plist 위치 권한 설명을 실제 기능 기준으로 작성하세요.', (p) => includesPlatform(p, 'apple') && permissionUsed(p, 'location') && !plistPurpose(p, 'location')),

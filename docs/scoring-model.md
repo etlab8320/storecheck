@@ -30,7 +30,7 @@ StoreCheck scores from 0 to 100. Each active finding subtracts points from its c
 
 ## Current Rule Catalog v1
 
-The v1 catalog includes 26 checks across:
+The v1 catalog includes 28 checks across:
 
 - privacy policy
 - account deletion
@@ -39,7 +39,8 @@ The v1 catalog includes 26 checks across:
 - ads disclosure
 - children-targeting review
 - overclaiming description
-- camera/microphone/location purpose
+- sensitive health data privacy
+- camera/microphone/location/bluetooth purpose
 - iOS permission purpose strings
 - store descriptions
 - screenshots

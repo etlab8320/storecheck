@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { readFile, writeFile } from 'node:fs/promises';
-import { auditProfile, renderMarkdownReport } from '../src/index.js';
+import { readFile, stat, writeFile } from 'node:fs/promises';
+import { auditProfile, renderHtmlReport, renderMarkdownReport, scanProject } from '../src/index.js';
 
 async function main(argv) {
   const [command, inputPath, ...rest] = argv;
@@ -20,12 +20,9 @@ async function main(argv) {
   }
 
   const options = parseOptions(rest);
-  const raw = await readFile(inputPath, 'utf8');
-  const profile = JSON.parse(raw);
+  const profile = await loadProfile(inputPath);
   const result = auditProfile(profile);
-  const body = options.format === 'json'
-    ? `${JSON.stringify(result, null, 2)}\n`
-    : renderMarkdownReport(result);
+  const body = renderReport(result, options.format);
 
   if (options.out) {
     await writeFile(options.out, body);
@@ -49,14 +46,29 @@ function parseOptions(args) {
       i += 1;
     }
   }
-  if (!['markdown', 'json'].includes(options.format)) {
+  if (!['markdown', 'json', 'html'].includes(options.format)) {
     throw new Error(`Unsupported format: ${options.format}`);
   }
   return options;
 }
 
+async function loadProfile(inputPath) {
+  const inputStat = await stat(inputPath);
+  if (inputStat.isDirectory()) {
+    return scanProject(inputPath);
+  }
+  const raw = await readFile(inputPath, 'utf8');
+  return JSON.parse(raw);
+}
+
+function renderReport(result, format) {
+  if (format === 'json') return `${JSON.stringify(result, null, 2)}\n`;
+  if (format === 'html') return renderHtmlReport(result);
+  return renderMarkdownReport(result);
+}
+
 function printHelp() {
-  console.log(`StoreCheck — App Store / Google Play pre-review readiness scorer\n\nUsage:\n  storecheck audit app-profile.json [--format markdown|json] [--out report.md]\n\nExit code:\n  0 when score is submission-ready and no blockers remain\n  1 when the app still needs a verification loop\n  2 for usage errors`);
+  console.log(`StoreCheck — App Store / Google Play pre-review readiness scorer\n\nUsage:\n  storecheck audit app-profile.json [--format markdown|json|html] [--out report.md]\n  storecheck audit ./android-project [--format markdown|json|html] [--out report.html]\n\nExit code:\n  0 when score is submission-ready and no blockers remain\n  1 when the app still needs a verification loop\n  2 for usage errors`);
 }
 
 main(process.argv.slice(2))

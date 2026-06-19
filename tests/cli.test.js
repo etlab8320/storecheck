@@ -80,3 +80,22 @@ test('CLI can write JSON report to disk', async () => {
   assert.equal(report.appName, 'CliReady');
   assert.ok(report.score >= 90);
 });
+
+test('CLI audits an Android project directory and writes HTML', async () => {
+  const dir = join(tmpdir(), `storecheck-cli-android-${Date.now()}`);
+  await mkdir(join(dir, 'app/src/main'), { recursive: true });
+  await writeFile(join(dir, 'app/build.gradle.kts'), 'android { defaultConfig { applicationId = "com.maxsports.polarwarmup" minSdk = 33 versionName = "0.1.0" } }');
+  await writeFile(join(dir, 'app/src/main/AndroidManifest.xml'), '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.BLUETOOTH_SCAN"/><uses-permission android:name="android.permission.INTERNET"/><application android:label="MAX Warmup Collector" android:icon="@drawable/ic_launcher"/></manifest>');
+  await writeFile(join(dir, 'README.md'), 'Polar HR and body temperature warmup collector');
+  const output = join(dir, 'report.html');
+
+  const result = spawnSync(process.execPath, [bin, 'audit', dir, '--format', 'html', '--out', output], {
+    encoding: 'utf8',
+  });
+  const html = await readFile(output, 'utf8');
+
+  await rm(dir, { recursive: true, force: true });
+  assert.equal(result.status, 1);
+  assert.match(html, /MAX Warmup Collector/);
+  assert.match(html, /StoreCheck Score/);
+});

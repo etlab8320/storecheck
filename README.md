@@ -12,6 +12,8 @@ npm test
 node ./bin/storecheck.js audit examples/risky-social-app.json --format markdown
 node ./bin/storecheck.js audit examples/ready-productivity-app.json --format json --out report.json
 node ./bin/storecheck.js audit ./my-android-app --format html --out report.html
+node ./bin/storecheck.js audit ./my-android-app --format fix-plan --out fix-plan.md
+node ./bin/storecheck.js audit ./my-android-app --profile launch-profile.json --format html --out launch-ready.html
 ```
 
 CLI exit code:
@@ -101,6 +103,9 @@ This repository is the first commercial-grade core:
 - ✅ standalone HTML report
 - ✅ Android project scanner (`AndroidManifest.xml`, Gradle, README)
 - ✅ health-data and Bluetooth permission readiness checks
+- ✅ launch metadata overlay via `--profile`
+- ✅ fix-plan report for the 100-point loop
+- ✅ MAX Warmup Collector launch pack and 100-point report
 - ✅ before/after comparison API
 - ✅ Node test suite
 - ✅ GitHub Actions CI

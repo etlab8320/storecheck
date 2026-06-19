@@ -1,0 +1,14 @@
+{
+  "privacyPolicyUrl": "https://maxsports.example/privacy/max-warmup-collector",
+  "metadata": {
+    "screenshots": 6,
+    "supportUrl": "https://maxsports.example/support/max-warmup-collector",
+    "contentRating": "4+"
+  },
+  "commercialization": {
+    "termsUrl": "https://maxsports.example/terms/max-warmup-collector",
+    "supportEmail": "support@maxsports.example",
+    "crashReporting": true,
+    "analyticsDisclosure": true
+  }
+}

@@ -6,6 +6,8 @@ StoreCheck can audit an Android project directory directly.
 node ./bin/storecheck.js audit ./android-project --format markdown
 node ./bin/storecheck.js audit ./android-project --format html --out report.html
 node ./bin/storecheck.js audit ./android-project --format json --out report.json
+node ./bin/storecheck.js audit ./android-project --format fix-plan --out fix-plan.md
+node ./bin/storecheck.js audit ./android-project --profile launch-profile.json --format html --out launch-ready.html
 ```
 
 ## Files Read

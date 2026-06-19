@@ -1,0 +1,41 @@
+{
+  "appName": "MAX Warmup Collector",
+  "score": 100,
+  "maxScore": 100,
+  "classification": "submission_ready",
+  "counts": {
+    "blocker": 0,
+    "warning": 0,
+    "pass": 28
+  },
+  "categoryScores": {
+    "policy": {
+      "score": 35,
+      "max": 35,
+      "penalty": 0
+    },
+    "permissions": {
+      "score": 20,
+      "max": 20,
+      "penalty": 0
+    },
+    "metadata": {
+      "score": 15,
+      "max": 15,
+      "penalty": 0
+    },
+    "build": {
+      "score": 15,
+      "max": 15,
+      "penalty": 0
+    },
+    "commercialization": {
+      "score": 15,
+      "max": 15,
+      "penalty": 0
+    }
+  },
+  "findings": [],
+  "nextActions": [],
+  "summary": "100점: 90점 이상 제출 가능권입니다. blocker 0개."
+}

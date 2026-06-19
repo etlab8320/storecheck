@@ -1,8 +1,12 @@
 import { CATEGORY_WEIGHTS, loadDefaultRules } from './rules.js';
+import { generateFixPlan } from './fix-plan.js';
+import { mergeProfileOverlay } from './profile.js';
 import { renderHtmlReport } from './reporters.js';
 import { scanProject } from './scanner.js';
 
 export { CATEGORY_WEIGHTS, loadDefaultRules } from './rules.js';
+export { generateFixPlan } from './fix-plan.js';
+export { mergeProfileOverlay } from './profile.js';
 export { renderHtmlReport } from './reporters.js';
 export { scanProject } from './scanner.js';
 

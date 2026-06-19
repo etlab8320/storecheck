@@ -1,0 +1,41 @@
+{
+  "appName": "StoreCheck",
+  "platforms": ["apple", "google"],
+  "category": "developer-tools",
+  "targetAge": 17,
+  "collectsPersonalData": false,
+  "privacyPolicyUrl": "",
+  "accountRequired": false,
+  "accountDeletionUrl": "",
+  "usesIap": false,
+  "externalPayments": false,
+  "hasAds": false,
+  "adDisclosure": false,
+  "hasUgc": false,
+  "ugcModeration": false,
+  "permissions": {
+    "camera": { "used": false, "purpose": "" },
+    "microphone": { "used": false, "purpose": "" },
+    "location": { "used": false, "purpose": "" }
+  },
+  "metadata": {
+    "shortDescription": "App store pre-review readiness scorer",
+    "longDescription": "StoreCheck audits app launch readiness before App Store or Google Play submission using a 100-point policy, permissions, metadata, build, and commercialization model.",
+    "screenshots": 4,
+    "supportUrl": "https://github.com/etlab8320/storecheck/issues",
+    "contentRating": "4+"
+  },
+  "build": {
+    "bundleId": "com.etlab.storecheck",
+    "version": "0.1.0",
+    "icon": true,
+    "minSdk": "23",
+    "infoPlistPurposeStrings": {}
+  },
+  "commercialization": {
+    "termsUrl": "https://github.com/etlab8320/storecheck/blob/main/LICENSE",
+    "supportEmail": "support@example.com",
+    "crashReporting": true,
+    "analyticsDisclosure": true
+  }
+}

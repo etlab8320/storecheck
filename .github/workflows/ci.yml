@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: node ./bin/storecheck.js audit examples/storecheck-self-profile.json --format json --out storecheck-self-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storecheck-self-report
+          path: storecheck-self-report.json

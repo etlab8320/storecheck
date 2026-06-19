@@ -1,0 +1,33 @@
+{
+  "name": "@etlab/storecheck",
+  "version": "0.1.0",
+  "description": "App Store and Google Play pre-review readiness scorer",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "storecheck": "./bin/storecheck.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "audit": "node ./bin/storecheck.js audit",
+    "lint": "node --check bin/storecheck.js && node --check src/*.js && node --check tests/*.test.js",
+    "check": "npm run lint && npm test",
+    "self-audit": "node ./bin/storecheck.js audit examples/storecheck-self-profile.json --format markdown"
+  },
+  "keywords": [
+    "app-store",
+    "google-play",
+    "review",
+    "policy",
+    "cli",
+    "launch-checklist"
+  ],
+  "author": "etlab",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

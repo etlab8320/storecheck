@@ -1,0 +1,43 @@
+{
+  "appName": "Ready Productivity App",
+  "platforms": ["apple", "google"],
+  "category": "productivity",
+  "targetAge": 17,
+  "collectsPersonalData": true,
+  "privacyPolicyUrl": "https://example.com/privacy",
+  "accountRequired": true,
+  "accountDeletionUrl": "https://example.com/delete-account",
+  "usesIap": true,
+  "externalPayments": false,
+  "hasAds": true,
+  "adDisclosure": true,
+  "hasUgc": true,
+  "ugcModeration": true,
+  "permissions": {
+    "camera": { "used": true, "purpose": "Scan documents for upload" },
+    "microphone": { "used": false, "purpose": "" },
+    "location": { "used": false, "purpose": "" }
+  },
+  "metadata": {
+    "shortDescription": "Scan and organize documents safely",
+    "longDescription": "A clear productivity app for scanning and organizing personal documents with user consent.",
+    "screenshots": 5,
+    "supportUrl": "https://example.com/support",
+    "contentRating": "4+"
+  },
+  "build": {
+    "bundleId": "com.example.readyapp",
+    "version": "1.2.3",
+    "icon": true,
+    "minSdk": "23",
+    "infoPlistPurposeStrings": {
+      "camera": "Scan documents when the user taps scan."
+    }
+  },
+  "commercialization": {
+    "termsUrl": "https://example.com/terms",
+    "supportEmail": "support@example.com",
+    "crashReporting": true,
+    "analyticsDisclosure": true
+  }
+}

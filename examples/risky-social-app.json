@@ -1,0 +1,41 @@
+{
+  "appName": "Risky Social App",
+  "platforms": ["apple", "google"],
+  "category": "social",
+  "targetAge": 13,
+  "collectsPersonalData": true,
+  "privacyPolicyUrl": "",
+  "accountRequired": true,
+  "accountDeletionUrl": "",
+  "usesIap": false,
+  "externalPayments": true,
+  "hasAds": true,
+  "adDisclosure": false,
+  "hasUgc": true,
+  "ugcModeration": false,
+  "permissions": {
+    "camera": { "used": true, "purpose": "" },
+    "microphone": { "used": true, "purpose": "Record short clips" },
+    "location": { "used": true, "purpose": "" }
+  },
+  "metadata": {
+    "shortDescription": "Best app ever guaranteed to make you famous",
+    "longDescription": "",
+    "screenshots": 1,
+    "supportUrl": "",
+    "contentRating": ""
+  },
+  "build": {
+    "bundleId": "",
+    "version": "1.0.0",
+    "icon": false,
+    "minSdk": "",
+    "infoPlistPurposeStrings": {}
+  },
+  "commercialization": {
+    "termsUrl": "",
+    "supportEmail": "",
+    "crashReporting": false,
+    "analyticsDisclosure": false
+  }
+}
